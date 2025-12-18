@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>DenkoHub | Key System</title>
+    <style>
+        body { background: #0a0a0a; color: white; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #151515; padding: 40px; border-radius: 20px; border: 2px solid #0096ff; text-align: center; box-shadow: 0 0 20px rgba(0, 150, 255, 0.4); }
+        h1 { color: #0096ff; margin: 0 0 10px 0; }
+        .key-display { font-size: 35px; color: #00ff88; font-weight: bold; background: #202020; padding: 15px; border-radius: 10px; margin: 20px 0; border: 1px dashed #444; }
+        button { background: #0096ff; color: white; border: none; padding: 12px 25px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; width: 100%; }
+        button:hover { background: #007acc; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>DenkoHub</h1>
+        <p>Dein Key für heute:</p>
+        <div class="key-display" id="key">Lade...</div>
+        <button onclick="copy()">KEY KOPIEREN</button>
+    </div>
+
+    <script>
+        // Erzeugt den Key automatisch (z.B. DENKO-1912 für den 19. Dezember)
+        const d = new Date();
+        const key = "DENKO-" + ("0" + d.getDate()).slice(-2) + ("0" + (d.getMonth() + 1)).slice(-2);
+        document.getElementById('key').innerText = key;
+
+        function copy() {
+            navigator.clipboard.writeText(key);
+            alert("Key kopiert!");
+        }
+    </script>
+</body>
+</html>
